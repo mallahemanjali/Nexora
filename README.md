@@ -1,6 +1,6 @@
 # NEXORA – Modern Flutter E-Commerce Mobile Application
 
-A feature-rich, high-performance, and responsive E-Commerce mobile application built using **Flutter** and **Dart**. Designed with modern Material 3 aesthetics, seamless navigation, reactive state management, and offline local storage persistence.
+A feature-rich and responsive E-Commerce mobile application built using Flutter and Dart. It includes product browsing, shopping cart management, checkout, simulated payment options, and local order history using Material 3 design.
 
 ---
 
@@ -21,9 +21,9 @@ A feature-rich, high-performance, and responsive E-Commerce mobile application b
 - **Remove Product**: Dedicated delete button to immediately remove any line item.
 - **Clear Cart**: Bulk clear action with safety confirmation dialog.
 - **Transparent Order Calculation**:
-  - Subtotal based on item quantities.
-  - Dynamic Delivery Fee (FREE delivery on orders above ₹2,000, with a live progress indicator showing how much more to add).
-  - Grand Total payable amount.
+- Subtotal based on item quantities.
+- Dynamic Delivery Fee (FREE delivery on orders above ₹2,000, with a live progress indicator showing how much more to add).
+- Grand Total payable amount.
 - **Empty State**: Friendly illustration and "Start Shopping" button when the cart is empty.
 - **Proceed to Checkout**: Direct sticky button navigating to payment.
 
@@ -32,24 +32,24 @@ A feature-rich, high-performance, and responsive E-Commerce mobile application b
 - **Itemized Order Summary**: Review of all items being purchased, their quantities, and individual subtotals.
 - **Price Breakdown**: Clear subtotal, delivery fee calculation, and grand total.
 - **Payment Method Selection**:
-  - **Cash on Delivery (COD)** *(Mandatory option)*: Pay upon arrival.
-  - **UPI Payment (Simulated)** *(Optional option)*: Select preferred UPI app (*Google Pay, PhonePe, Paytm*) or enter a custom UPI ID / VPA.
-- **Secure Order Placement**: "Confirm Order" button with loading progress indicator and animated feedback.
-
+- **Cash on Delivery (COD)** *(Mandatory option)*: Pay upon arrival.
+- **UPI Payment (Simulated)** *(Optional option)*: Select preferred UPI app (*Google Pay, PhonePe, Paytm*) or enter a custom UPI ID / VPA.
+- **Demo Order Placement**: Confirm Order button with loading indicator and order confirmation feedback. Orders are stored locally on the device.
+- **Simulated UPI Payment**: UPI app selection (Google Pay, PhonePe, Paytm) and custom UPI ID entry are provided for demonstration only. No real payment is processed.
+  
 ### 4. 🎉 Screen 4 – Order Success
 - **Celebration Confirmation**: Animated celebration checkmark and congratulatory order confirmation message.
-- **Unique Order ID**: Automatically generated distinct Order ID format (e.g. `NEX-17328612-492103`).
-- **Order Details Breakdown**: Summary card showing Order Date, Payment Method, Delivery Status, Delivery Address, and itemized product list.
+- **Unique Order ID**: Automatically generated order ID for each placed demo order.
+- **Order Status**: Displays the locally stored order status and order details.
 - **Quick Navigation**:
-  - **View All Orders**: Navigates directly to Screen 5 (My Orders).
-  - **Continue Shopping**: Seamlessly returns to Home / Product catalog.
+- **View All Orders**: Navigates directly to Screen 5 (My Orders).
+- **Continue Shopping**: Seamlessly returns to Home / Product catalog.
 
 ### 5. 📦 Screen 5 – My Orders (Order History)
 - **Order History**: Lists all placed orders in reverse-chronological order (newest first).
 - **Order Status Badges**: Color-coded badges indicating current order status (*Placed, Processing, Delivered*).
 - **Order Card Summary**: Displays Order ID, timestamp, thumbnail previews of products ordered, payment method tag, and total amount.
-- **Detailed Order View**: Tap any order to view its dedicated tracking timeline, complete product list, address details, and financial summary.
-
+- **Order Details View**: Displays the selected order's status, product list, address details, and price summary.
 ---
 
 ## 🛠️ Technology Stack & Architecture

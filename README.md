@@ -113,8 +113,10 @@ NEXORA/
 ### Step-by-Step Setup
 1. **Clone the Repository**:
    ```bash
-   git clone <YOUR_GITHUB_REPO_URL>
-   cd NEXORA
+   git clone https://github.com/mallahemanjali/Nexora.git
+cd Nexora
+flutter pub get
+flutter run
    ```
 
 2. **Install Dependencies**:

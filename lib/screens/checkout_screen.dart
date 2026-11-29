@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
 import '../providers/order_provider.dart';
@@ -132,10 +132,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   labelText: 'Full Name',
                                   prefixIcon: Icon(Icons.person_outline),
                                 ),
-                                validator: (v) =>
-                                    v == null || v.trim().isEmpty
-                                        ? 'Please enter your name'
-                                        : null,
+                                validator: (v) => v == null || v.trim().isEmpty
+                                    ? 'Please enter your name'
+                                    : null,
                               ),
                               const SizedBox(height: 12),
                               TextFormField(
@@ -145,10 +144,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   labelText: 'Phone Number',
                                   prefixIcon: Icon(Icons.phone_outlined),
                                 ),
-                                validator: (v) =>
-                                    v == null || v.trim().isEmpty
-                                        ? 'Please enter phone number'
-                                        : null,
+                                validator: (v) => v == null || v.trim().isEmpty
+                                    ? 'Please enter phone number'
+                                    : null,
                               ),
                               const SizedBox(height: 12),
                               TextFormField(
@@ -158,10 +156,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   labelText: 'Street Address / Flat / Building',
                                   prefixIcon: Icon(Icons.home_outlined),
                                 ),
-                                validator: (v) =>
-                                    v == null || v.trim().isEmpty
-                                        ? 'Please enter address'
-                                        : null,
+                                validator: (v) => v == null || v.trim().isEmpty
+                                    ? 'Please enter address'
+                                    : null,
                               ),
                               const SizedBox(height: 12),
                               Row(
@@ -229,7 +226,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                             item.product.imageUrl,
                                             fit: BoxFit.cover,
                                             errorBuilder: (_, __, ___) =>
-                                                const Icon(Icons.image, size: 20),
+                                                const Icon(Icons.image,
+                                                    size: 20),
                                           ),
                                         ),
                                       ),
@@ -273,16 +271,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               }),
                               const Divider(color: AppColors.border),
                               const SizedBox(height: 8),
-                              _buildPriceRow('Items Subtotal', Formatters.formatPrice(cart.subtotal)),
+                              _buildPriceRow('Items Subtotal',
+                                  Formatters.formatPrice(cart.subtotal)),
                               const SizedBox(height: 6),
                               _buildPriceRow(
                                 'Delivery Fee',
-                                cart.shippingFee == 0 ? 'FREE' : Formatters.formatPrice(cart.shippingFee),
+                                cart.shippingFee == 0
+                                    ? 'FREE'
+                                    : Formatters.formatPrice(cart.shippingFee),
                                 isFree: cart.shippingFee == 0,
                               ),
                               const SizedBox(height: 10),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   const Text(
                                     'Total Payable Amount',
@@ -319,114 +321,124 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: AppColors.border),
                           ),
-                          child: Column(
-                            children: [
-                              // Cash on Delivery Option (Mandatory)
-                              RadioListTile<String>(
-                                value: 'Cash on Delivery',
-                                groupValue: _selectedPaymentMethod,
-                                activeColor: AppColors.primary,
-                                title: const Row(
-                                  children: [
-                                    Icon(Icons.payments_outlined, color: AppColors.primary),
-                                    SizedBox(width: 10),
-                                    Text(
-                                      'Cash on Delivery',
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                subtitle: const Text(
-                                  'Pay with cash or card upon delivery (Mandatory option)',
-                                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
-                                ),
-                                onChanged: (val) {
-                                  setState(() {
-                                    _selectedPaymentMethod = val!;
-                                  });
-                                },
-                              ),
-                              const Divider(height: 1, color: AppColors.border),
-
-                              // UPI Payment Option (Simulated)
-                              RadioListTile<String>(
-                                value: 'UPI Payment',
-                                groupValue: _selectedPaymentMethod,
-                                activeColor: AppColors.primary,
-                                title: const Row(
-                                  children: [
-                                    Icon(Icons.account_balance_wallet_outlined, color: AppColors.accent),
-                                    SizedBox(width: 10),
-                                    Text(
-                                      'UPI Payment',
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                subtitle: const Text(
-                                  'Pay instantly via Google Pay, PhonePe, Paytm, or UPI ID (Simulated)',
-                                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
-                                ),
-                                onChanged: (val) {
-                                  setState(() {
-                                    _selectedPaymentMethod = val!;
-                                  });
-                                },
-                              ),
-
-                              // UPI App selection if UPI chosen
-                              if (_selectedPaymentMethod == 'UPI Payment')
-                                Container(
-                                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                          child: RadioGroup<String>(
+                            groupValue: _selectedPaymentMethod,
+                            onChanged: (String? value) {
+                              if (value != null) {
+                                setState(() {
+                                  _selectedPaymentMethod = value;
+                                });
+                              }
+                            },
+                            child: Column(
+                              children: [
+                                RadioListTile<String>(
+                                  value: 'Cash on Delivery',
+                                  activeColor: AppColors.primary,
+                                  title: const Row(
                                     children: [
-                                      const SizedBox(height: 8),
-                                      const Text(
-                                        'Select UPI App:',
+                                      Icon(Icons.payments_outlined,
+                                          color: AppColors.primary),
+                                      SizedBox(width: 10),
+                                      Text(
+                                        'Cash on Delivery',
                                         style: TextStyle(
-                                          fontSize: 13,
+                                          fontSize: 15,
                                           fontWeight: FontWeight.w600,
-                                          color: AppColors.textPrimary,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 10),
-                                      Row(
-                                        children: [
-                                          _buildUpiOption('Google Pay', Icons.g_mobiledata),
-                                          const SizedBox(width: 8),
-                                          _buildUpiOption('PhonePe', Icons.phone_android),
-                                          const SizedBox(width: 8),
-                                          _buildUpiOption('Paytm', Icons.account_balance),
-                                        ],
-                                      ),
-                                      const SizedBox(height: 12),
-                                      TextFormField(
-                                        controller: _upiIdController,
-                                        decoration: const InputDecoration(
-                                          labelText: 'Or enter UPI ID / VPA',
-                                          prefixIcon: Icon(Icons.alternate_email, size: 20),
-                                          hintText: 'username@bank',
                                         ),
                                       ),
                                     ],
                                   ),
+                                  subtitle: const Text(
+                                    'Pay with cash or card upon delivery (Mandatory option)',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
                                 ),
-                            ],
+                                const Divider(
+                                    height: 1, color: AppColors.border),
+                                RadioListTile<String>(
+                                  value: 'UPI Payment',
+                                  activeColor: AppColors.primary,
+                                  title: const Row(
+                                    children: [
+                                      Icon(
+                                        Icons.account_balance_wallet_outlined,
+                                        color: AppColors.accent,
+                                      ),
+                                      SizedBox(width: 10),
+                                      Text(
+                                        'UPI Payment',
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  subtitle: const Text(
+                                    'Pay instantly via Google Pay, PhonePe, Paytm, or UPI ID (Simulated)',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: AppColors.textSecondary,
+                                    ),
+                                  ),
+                                ),
+                                if (_selectedPaymentMethod == 'UPI Payment')
+                                  Container(
+                                    padding: const EdgeInsets.fromLTRB(
+                                        16, 0, 16, 16),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        const SizedBox(height: 8),
+                                        const Text(
+                                          'Select UPI App:',
+                                          style: TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.textPrimary,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 10),
+                                        Row(
+                                          children: [
+                                            _buildUpiOption('Google Pay',
+                                                Icons.g_mobiledata),
+                                            const SizedBox(width: 8),
+                                            _buildUpiOption(
+                                                'PhonePe', Icons.phone_android),
+                                            const SizedBox(width: 8),
+                                            _buildUpiOption(
+                                                'Paytm', Icons.account_balance),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 12),
+                                        TextFormField(
+                                          controller: _upiIdController,
+                                          decoration: const InputDecoration(
+                                            labelText: 'Or enter UPI ID / VPA',
+                                            prefixIcon: Icon(
+                                                Icons.alternate_email,
+                                                size: 20),
+                                            hintText: 'username@bank',
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                       ],
                     ),
                   ),
                 ),
-
-                // Bottom Sticky Place Order Button
+// Bottom Sticky Place Order Button
                 Positioned(
                   left: 0,
                   right: 0,
@@ -435,10 +447,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      border: const Border(top: BorderSide(color: AppColors.border)),
+                      border: const Border(
+                          top: BorderSide(color: AppColors.border)),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.08),
+                          color: Colors.black.withValues(alpha: 0.08),
                           blurRadius: 16,
                           offset: const Offset(0, -4),
                         ),
@@ -517,7 +530,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
+        Text(label,
+            style:
+                const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
         Text(
           value,
           style: TextStyle(
@@ -543,16 +558,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.primary.withOpacity(0.08) : AppColors.surfaceVariant,
+            color: isSelected
+                ? AppColors.primary.withValues(alpha: 0.08)
+                : AppColors.surfaceVariant,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: isSelected ? AppColors.primary : AppColors.border,
-              width: isSelected ? 1.5 : 1,
-            ),
+            border: Border.all(color: AppColors.border),
           ),
           child: Column(
             children: [
-              Icon(icon, size: 22, color: isSelected ? AppColors.primary : AppColors.textSecondary),
+              Icon(icon,
+                  size: 22,
+                  color:
+                      isSelected ? AppColors.primary : AppColors.textSecondary),
               const SizedBox(height: 4),
               Text(
                 name,

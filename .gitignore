@@ -11,6 +11,9 @@
 .agent/
 .gradle/
 local.properties
+*.backup
+analyze_errors.txt
+android/build/
 migrate_working_dir/
 
 # IntelliJ related

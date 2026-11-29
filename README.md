@@ -35,7 +35,7 @@ A feature-rich and responsive E-Commerce mobile application built using Flutter 
 - **Cash on Delivery (COD)** *(Mandatory option)*: Pay upon arrival.
 - **UPI Payment (Simulated)** *(Optional option)*: Select preferred UPI app (*Google Pay, PhonePe, Paytm*) or enter a custom UPI ID / VPA.
 - **Demo Order Placement**: Confirm Order button with loading indicator and order confirmation feedback. Orders are stored locally on the device.
-- **Simulated UPI Payment**: UPI app selection (Google Pay, PhonePe, Paytm) and custom UPI ID entry are provided for demonstration only. No real payment is processed.
+- **Simulated UPI Payment**: UPI app selection (Google Pay, PhonePe, Paytm) and custom UPI ID entry are for demonstration only. No real payment is processed.
   
 ### 4. 🎉 Screen 4 – Order Success
 - **Celebration Confirmation**: Animated celebration checkmark and congratulatory order confirmation message.

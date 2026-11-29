@@ -161,20 +161,6 @@ flutter test
 
 ---
 
-## 📤 Pushing to GitHub
-
-To publish this project to your GitHub repository:
-```bash
-git init
-git add .
-git commit -m "feat: complete e-commerce mobile application in Flutter"
-git branch -M main
-git remote add origin https://github.com/mallahemanjali/Nexora.git
-git push -u origin main
-```
-
----
-
 ## 📝 Evaluation Criteria Checklist
 - [x] **Flutter & Dart fundamentals**: Clean widget tree, declarative UI, idiomatic Dart code.
 - [x] **UI/UX & Mobile Design**: Material 3, cohesive typography, responsive layout, intuitive touch targets.
